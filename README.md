@@ -11,25 +11,21 @@ you already use.
 
 Agent Harness is free to open and use. No account. No sign in. No login
 wall anywhere. Nothing is saved anywhere. Your answers live only in the
-current tab and are lost on refresh or close. Your harness exists only as
-the file you download.
+current session. Your harness exists only as the file you download.
 
 ## Install
 
 ### From the marketplace
 
 ```bash
-claude plugin marketplace add <your-github-owner>/agent-harness-plugin
+claude plugin marketplace add hasnainrz1234-oss/agent-harness-plugin
 claude plugin install agent-harness
 ```
 
-Replace `<your-github-owner>` with the real owner name after the plugin
-is pushed to GitHub. Do not use the placeholder as a real address.
-
-### Load it for one session, from this folder
+### Load it for one session, from a local folder
 
 ```bash
-claude --plugin-dir ~/workspace/agent-harness-plugin
+claude --plugin-dir /path/to/agent-harness-plugin
 ```
 
 ## What it does
@@ -110,7 +106,7 @@ what happens next.
 Test for one session, from a folder outside the plugin if you like:
 
 ```bash
-claude --plugin-dir ~/workspace/agent-harness-plugin
+claude --plugin-dir /path/to/agent-harness-plugin
 ```
 
 From the plugin directory, validate it:
@@ -119,29 +115,21 @@ From the plugin directory, validate it:
 claude plugin validate .
 ```
 
-After edits, use `/reload-plugins` in a running session to load the changes.
-
-Note: the `claude` CLI is not installed in the build VM, so `claude plugin validate .` could not be run there. Run it on a machine with the CLI installed, before you push or share the plugin.
+After edits, use `/reload-plugins` in a running session to load the changes. Run validation before sharing a changed plugin.
 
 ## Sharing
 
-Personal user first, this is the route for you. You are on a personal plan, with no org on record.
+1. **Install from this marketplace.** Run `claude plugin marketplace add hasnainrz1234-oss/agent-harness-plugin`, then `claude plugin install agent-harness`.
+2. **Send a zip.** Zip this plugin folder and send it to the other person. They can add it with Add, then Upload plugin.
+3. **Share inside an organization.** Team and Enterprise workspaces can share plugins with named people or publish them to the organization library, depending on workspace permissions.
 
-1. **Send a zip, or your own marketplace.** Zip this plugin folder and send it to the other person. They add it with Add, then Upload plugin. Or push this repo to GitHub and tell them to run `claude plugin marketplace add <owner>/agent-harness-plugin` and then `claude plugin install agent-harness`. Nothing is published or reviewed on either route. This is the route that fits a personal user.
-2. **Share with specific people in your org, Team or Enterprise only.** An org member shares the plugin with named people in the same org. No Owner is needed, and nothing is published or reviewed. This needs a Team or Enterprise plan, so it does not fit a personal user.
-3. **Publish to the org library, Team or Enterprise only.** An Owner decides, and the plugin appears in the org library for everyone in the org. This also needs a Team or Enterprise plan, so it does not fit a personal user.
+## Roll out to a whole organization
 
-## Roll out to a whole organization, later option only
-
-This is Team or Enterprise only, and it is NOT the default route for this plugin. You have no org on record. Documented here only as a later option, if you ever join or run an org.
+Organization rollout is a Team or Enterprise option.
 
 - On claude.ai, in Organization settings, an admin can set a plugin to Installed by default or Required.
 - In Claude Code managed settings, an admin can use `extraKnownMarketplaces` plus `enabledPlugins` to require the plugin on every machine.
-- Both routes need a Team or Enterprise plan. A personal plan cannot do either one.
-
-## Earlier submissions
-
-You have no earlier submission on record, so no move was done here. If you ever submitted through the earlier Claude Console form, move it to claude.ai/directory/manage before you submit a new version. Do not open a duplicate submission.
+- Both routes need a Team or Enterprise plan.
 
 ## License
 
